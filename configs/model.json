@@ -1,0 +1,28 @@
+{
+  "base": "Qwen/Qwen3.5-2B",
+  "precision": "bfloat16",
+  "attention": "sdpa",
+  "gradient_checkpointing": true,
+  "use_reentrant": false,
+  "hidden_size": 2048,
+  "head_precision": "float32",
+  "lora": {
+    "r": 16,
+    "lora_alpha": 32,
+    "lora_dropout": 0.05,
+    "target_modules": ["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"],
+    "task_type": "CAUSAL_LM",
+    "bias": "none"
+  },
+  "epochs": 4,
+  "seeds": [1011, 2022, 3033],
+  "epoch_seed_stride": 1009,
+  "max_length": 1024,
+  "micro_batch": 8,
+  "effective_batch": 32,
+  "learning_rate": 0.0001,
+  "weight_decay": 0.01,
+  "warmup_fraction": 0.1,
+  "max_grad_norm": 1.0,
+  "train_size": {"P1": 3068, "P3": 3060, "P4": 3005, "P5": 3085}
+}
